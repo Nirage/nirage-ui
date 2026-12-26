@@ -1,6 +1,4 @@
-import withBundleAnalyzer from "@next/bundle-analyzer"
-import withPlugins from "next-compose-plugins"
-import { env } from "./env.mjs"
+import { PHASE_DEVELOPMENT_SERVER } from "next/constants.js"
 
 const isGitHubPages = process.env.GITHUB_PAGES === "true"
 const repository = process.env.GITHUB_REPOSITORY
@@ -13,26 +11,36 @@ const basePath =
   (isGitHubPages && repositoryName.toLowerCase() !== `${owner.toLowerCase()}.github.io` ? `/${repositoryName}` : "")
 
 /**
- * @type {import('next').NextConfig}
+ * @param {string} phase
+ * @returns {import('next').NextConfig}
  */
-const config = withPlugins([[withBundleAnalyzer({ enabled: env.ANALYZE })]], {
-  reactStrictMode: true,
-  basePath,
-  logging: {
-    fetches: {
-      fullUrl: true,
+export default function config(phase) {
+  return {
+    reactStrictMode: true,
+    basePath,
+    logging: {
+      fetches: {
+        fullUrl: true,
+      },
     },
-  },
-  experimental: { instrumentationHook: true },
-  rewrites() {
-    return [
-      { source: "/healthz", destination: "/api/health" },
-      { source: "/api/healthz", destination: "/api/health" },
-      { source: "/health", destination: "/api/health" },
-      { source: "/ping", destination: "/api/health" },
-    ]
-  },
-  output: "export",
-})
-
-export default config
+    output: "export",
+    turbopack: {
+      rules: {
+        "*.css": {
+          loaders: ["@tailwindcss/turbopack"],
+          as: "*.css",
+        },
+      },
+    },
+    ...(phase === PHASE_DEVELOPMENT_SERVER && {
+      rewrites() {
+        return [
+          { source: "/healthz", destination: "/api/health" },
+          { source: "/api/healthz", destination: "/api/health" },
+          { source: "/health", destination: "/api/health" },
+          { source: "/ping", destination: "/api/health" },
+        ]
+      },
+    }),
+  }
+}

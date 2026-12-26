@@ -22,18 +22,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .github/nodejs.version
-          cache: yarn
-          cache-dependency-path: yarn.lock
+          cache: npm
       - uses: actions/configure-pages@v5
         id: pages
       - name: Install dependencies
-        run: yarn install --frozen-lockfile
+        run: npm ci
       - name: Build
-        run: yarn build
+        run: npm run build
         env:
           GITHUB_PAGES: "true"
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: ./out
 

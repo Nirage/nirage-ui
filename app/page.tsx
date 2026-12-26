@@ -59,7 +59,7 @@ export default function Home() {
       <div className="mx-auto max-w-6xl">
         <header className="mb-12 text-center sm:mb-16">
           <p className="mb-5 text-xs font-extrabold tracking-[0.2em] text-[#798c7b]">NIRAGE / ENGLISH</p>
-          <h1 className="mx-auto max-w-3xl font-serif text-5xl leading-[1.08] tracking-tighter sm:text-6xl md:text-7xl">
+          <h1 className="mx-auto max-w-3xl font-serif text-5xl leading-[1.08] tracking-tighter sm:text-6xl/none md:text-7xl/none">
             A little practice
             <br />
             <span className="italic text-[#74917a]">goes a long way.</span>
@@ -74,7 +74,7 @@ export default function Home() {
             <a
               key={application.name}
               href={application.href}
-              className="group flex min-h-64 flex-col rounded-2xl border border-[#e6eae1] bg-white/80 p-6 shadow-[0_12px_35px_#344d3209] transition duration-200 hover:-translate-y-1 hover:border-[#cbd8ca] hover:shadow-[0_18px_40px_#344d3214] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#74917a] sm:p-7"
+              className="group flex min-h-64 flex-col rounded-2xl border border-[#e6eae1] bg-[#ffffffcc] p-6 shadow-[0_12px_35px_#344d3209] transition duration-200 hover:-translate-y-1 hover:border-[#cbd8ca] hover:shadow-[0_18px_40px_#344d3214] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#74917a] sm:p-7"
             >
               <div className="flex min-h-16 items-center">{application.preview}</div>
               <p className="mt-7 text-[11px] font-extrabold tracking-[0.16em] text-[#8b9b8b]">{application.category}</p>

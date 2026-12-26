@@ -10,11 +10,11 @@ The landing page uses a warm paper background, muted sage accents, and editorial
 
 ## Development
 
-The project uses Next.js, TypeScript, and Tailwind CSS. Use Node.js `20.11.1` (see `.github/nodejs.version`) and Yarn:
+The project uses Next.js 16, React 19, TypeScript, and Tailwind CSS 4 with Turbopack. Use Node.js 22 and npm:
 
 ```bash
-yarn install --frozen-lockfile
-yarn dev
+npm ci
+npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) to view the landing page.
@@ -22,15 +22,17 @@ Open [http://localhost:3000](http://localhost:3000) to view the landing page.
 ## Checks
 
 ```bash
-yarn lint
-yarn prettier
-yarn test
-yarn e2e:headless
+npm run lint
+npm run build
+npx playwright install
+npm run e2e:headless
 ```
 
 GitHub Actions runs project checks and Playwright tests. The landing-page test verifies that all three app links point to their expected subdomains.
 
 ## Deployment
+
+For Cloudflare Pages, use `npm run build` as the build command and `out` as the output directory, with Node.js 22.
 
 The site is statically exported to `out/` and deployed to GitHub Pages by [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) on pushes to `main`. You can also start a deployment manually from the GitHub Actions tab.
 
